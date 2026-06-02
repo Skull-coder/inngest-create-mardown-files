@@ -26,17 +26,7 @@ export default function Home() {
   const handleTopicChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData((prev) => ({ ...prev, topic: e.target.value }));
   };
-
-  const handlePathChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (files && files.length > 0) {
-      // Extract directory path from first file
-      const filePath = files[0].webkitRelativePath || files[0].name;
-      const dirPath = filePath.substring(0, filePath.lastIndexOf("/"));
-      setFormData((prev) => ({ ...prev, path: dirPath || files[0].name }));
-    }
-  };
-
+  
   const handleSubtopicChange = (index: number, value: string) => {
     setFormData((prev) => {
       const newSubTopics = [...prev.subTopics];
