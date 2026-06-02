@@ -2,11 +2,6 @@
 
 import { useState } from "react";
 import { z } from "zod";
-import { InputHTMLAttributes } from "react";
-
-interface DirectoryInputProps extends InputHTMLAttributes<HTMLInputElement> {
-  webkitdirectory?: string;
-}
 
 const topicSchema = z.object({
   topic: z.string().min(1, "Topic is required"),
